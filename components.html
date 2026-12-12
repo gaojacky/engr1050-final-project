@@ -14,15 +14,15 @@
 
 <h2>Microphone</h2>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+<p>The microphone runs on 3.3 V from the Pico and sends digital audio over three wires: clock on GPIO 10, word select on GPIO 11, and data on GPIO 9. Its SEL pin is tied to ground. Our MicroPython code, written in Thonny, reads the microphone 16000 times a second and keeps every other sample, so our recordings are 8000 samples a second. In live mode, the code measures how loud the signal is and prints a loudness bar in Thonny. A push button on the breadboard (GPIO 14 to ground) starts a recording. One press stores 7 seconds (56000 samples) of audio, and the code then scales the recording so its loudest part is near full volume. At startup the program prints 5 microphone readings, and the numbers jump when we talk or tap the mic.</p>
 
 <img src="media/mic.jpg" alt="The microphone" width="300">
 
 <h2>Speaker</h2>
 
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
+<p>The speaker has a built-in amplifier and a small dial for volume. We connected it with alligator clips: + to 3.3 V, − to ground, and SIG to GPIO 15. The Pico makes sound with PWM. In live mode, the code turns the microphone's loudness into a frequency between 300 and 2000 Hz and plays that tone, so the pitch gets higher as we get louder. When we press the button a second time, the recording plays back: a timer sends one sample to the speaker 8000 times a second. At startup the speaker plays test tones at 440, 880, and 1200 Hz.</p>
 
-<img src="media/speaker.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+<img src="media/speaker.jpg" alt="The speaker" width="400">
 
 </body>
 </html>
